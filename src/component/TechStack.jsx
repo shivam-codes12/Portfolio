@@ -1,77 +1,69 @@
-import React, { useEffect } from "react";
-import ScrollReveal from "scrollreveal";
-
-const techCategories = {
-  Frontend: [
-    "HTML",
-    "CSS",
-    "JavaScript",
-    "React.js",
-    "Bootstrap",
-    "Tailwind CSS",
-  ],
-  Backend: ["Node.js", "Express.js", "REST API"],
-  "Database & Security": [
-    "MongoDB",
-    "JSON Web Token",
-    "Postman",
-    "Bcrypt",
-    "DBMS",
-  ],
-  "Programming & Others": [
-    "Java",
-    "Git",
-    "GitHub",
-    "Data Structures & Algorithms",
-    "Object-Oriented Programming",
-    "Problem Solving",
-    "Calendly",
-  ],
-};
+const techCategories = [
+  {
+    category: "Frontend",
+    icon: "ri-window-line",
+    summary: "Polished interfaces with reusable component systems.",
+    items: ["HTML", "CSS", "JavaScript", "React.js", "Bootstrap", "Tailwind CSS"],
+  },
+  {
+    category: "Backend",
+    icon: "ri-terminal-box-line",
+    summary: "APIs, server logic, authentication, and integrations.",
+    items: ["Node.js", "Express.js", "REST API", "JWT", "Bcrypt"],
+  },
+  {
+    category: "Database & Tools",
+    icon: "ri-database-2-line",
+    summary: "Data modeling, testing, documentation, and shipping workflows.",
+    items: ["MongoDB", "Postman", "DBMS", "Git", "GitHub", "Calendly"],
+  },
+  {
+    category: "Computer Science",
+    icon: "ri-brain-line",
+    summary: "Problem solving habits that keep applications maintainable.",
+    items: [
+      "Java",
+      "DSA",
+      "OOP",
+      "Problem Solving",
+      "Clean Code",
+      "System Thinking",
+    ],
+  },
+];
 
 export default function TechStack() {
-  useEffect(() => {
-    ScrollReveal().reveal(".tech-section", {
-      distance: "50px",
-      origin: "bottom",
-      duration: 800,
-      interval: 100,
-    });
-  }, []);
-
   return (
-    <section id="techstack" className="max-w-6xl mx-auto px-5 py-20">
-      <h2 className="text-3xl font-bold text-white text-center mb-4">
-        🚀 Tech Stack
-      </h2>
-      <p className="text-gray-300 text-center max-w-2xl mx-auto mb-12">
-        "Here are the technologies, frameworks, and skills I leverage to build
-        secure, scalable, and engaging web applications."
-      </p>
+    <section id="techstack" className="section-container tech-section">
+      <div className="section-heading reveal">
+        <span className="section-kicker">Skills</span>
+        <h2 className="section-title">A stack built for practical product work.</h2>
+        <p className="section-copy">
+          From frontend interactions to backend structure, these are the tools I
+          use to build secure, scalable, and engaging web applications.
+        </p>
+      </div>
 
-      {/* Categories */}
-      <div className="space-y-10">
-        {Object.entries(techCategories).map(([category, items], i) => (
-          <div key={i} className="tech-section">
-            <h3 className="text-xl text-[#ec9956] font-semibold mb-4">
-              {category}
-            </h3>
-            <div className="flex flex-wrap gap-4">
-              {items.map((tech, idx) => (
-                <div
-                  key={idx}
-                  className="px-5 py-3 rounded-xl 
-             bg-[#1e1e2f]/70 border border-[#e9615e]/30 
-             shadow-md text-white font-medium cursor-pointer
-             hover:bg-[#2b2b44] hover:border-[#ec9956] 
-             hover:text-[#ec9956] hover:shadow-[#ec9956]/40
-             transition-all duration-300"
-                >
+      <div className="tech-grid">
+        {techCategories.map((group) => (
+          <article className="tech-card reveal" key={group.category}>
+            <div className="tech-card-head">
+              <span>
+                <i className={group.icon}></i>
+              </span>
+              <div>
+                <h3>{group.category}</h3>
+                <p>{group.summary}</p>
+              </div>
+            </div>
+            <div className="skill-list">
+              {group.items.map((tech) => (
+                <span className="skill-pill" key={tech}>
                   {tech}
-                </div>
+                </span>
               ))}
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>

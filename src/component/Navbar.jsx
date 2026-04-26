@@ -1,83 +1,71 @@
-import { useState, useEffect } from "react";
-import ScrollReveal from "scrollreveal";
+import { useEffect, useState } from "react";
 import "remixicon/fonts/remixicon.css";
+
+const navLinks = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#techstack" },
+  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
+];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    // Scroll animation
-    ScrollReveal().reveal("nav", {
-      distance: "40px",
-      origin: "top",
-      duration: 800,
-    });
-
-    // Navbar shadow on scroll
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-300 
-      bg-gradient-to-br from-[#62393c] to-[#181e41] 
-      ${scrolled ? "shadow-lg" : "shadow-none"}`}
+      className={`nav-shell fixed left-0 top-0 z-50 w-full transition-all duration-300 ${
+        scrolled ? "is-scrolled" : ""
+      }`}
+      aria-label="Primary navigation"
     >
-      <div className="max-w-6xl mx-auto flex justify-between items-center p-4">
-        {/* Logo */}
-        <a
-          href="#home"
-          className="flex items-center gap-2 text-xl font-bold text-white"
-        >
-          <span className="bg-gradient-to-b from-[#e9615e] to-[#ec9956] px-4 py-1 rounded-full">
-            S
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+        <a href="#home" className="brand-lockup" onClick={() => setOpen(false)}>
+          <span className="brand-mark">ST</span>
+          <span className="brand-copy">
+            <span>Shivam</span>
+            <small>MERN Developer</small>
           </span>
-          Shivam
         </a>
 
-        {/* Mobile Toggle Button */}
         <button
-          onClick={() => setOpen(!open)}
-          className="md:hidden text-2xl text-white"
+          type="button"
+          className="nav-toggle md:hidden"
+          onClick={() => setOpen((value) => !value)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={open}
         >
-          <i className={open ? "ri-close-line" : "ri-menu-3-line"}></i>
+          <i className={open ? "ri-close-line" : "ri-menu-4-line"}></i>
         </button>
 
-        {/* Navigation Links */}
-        <ul
-          className={`absolute md:static left-0 w-full md:w-auto 
-          flex flex-col md:flex-row gap-5 p-5 md:p-0 transition-all duration-500
-          ${open ? "top-16 opacity-100" : "-top-96 opacity-0"}
-          md:opacity-100 bg-[#181e41]/95 md:bg-transparent rounded-b-lg shadow-lg md:shadow-none`}
-        >
-          {["Home", "About", "Projects", "Experience", "TechStack"].map(
-            (item, i) => (
-              <li
-                key={i}
-                className="border-b md:border-none border-[#2a2a40] last:border-none"
-              >
-                <a
-                  href={`#${item.toLowerCase()}`}
-                  className="block text-white px-3 py-2 rounded-md hover:bg-[#ec9956]/20 hover:text-[#ec9956] transition"
-                  onClick={() => setOpen(false)}
-                >
-                  {item}
+        <div className={`nav-panel ${open ? "is-open" : ""}`}>
+          <ul className="nav-links">
+            {navLinks.map((item) => (
+              <li key={item.href}>
+                <a href={item.href} onClick={() => setOpen(false)}>
+                  {item.label}
                 </a>
               </li>
-            )
-          )}
-        </ul>
+            ))}
+          </ul>
 
-        {/* Contact Button */}
-        <a
-          href="#contact"
-          className="hidden md:block btn-gradient px-5 py-2 rounded-full"
-        >
-          Contact
-        </a>
+          <a
+            href="#contact"
+            className="magnetic-button nav-cta"
+            onClick={() => setOpen(false)}
+          >
+            <i className="ri-send-plane-line"></i>
+            Contact
+          </a>
+        </div>
       </div>
     </nav>
   );

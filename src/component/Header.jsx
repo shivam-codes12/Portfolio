@@ -1,52 +1,64 @@
-import { useEffect } from "react";
 import headerImg from "../assets/PICS/shivam.jpg";
-import ScrollReveal from "scrollreveal";
+
+const quickStats = [
+  { value: "20+", label: "Projects shipped" },
+  { value: "2+", label: "Years building" },
+  { value: "MERN", label: "Primary stack" },
+];
 
 export default function Header() {
-  useEffect(() => {
-    const config = { distance: "50px", origin: "bottom", duration: 1000 };
-    ScrollReveal().reveal(".header-title", config);
-    ScrollReveal().reveal(".header-text", { ...config, delay: 200 });
-    ScrollReveal().reveal(".header-btn", { ...config, delay: 400 });
-    ScrollReveal().reveal(".header-img", {
-      ...config,
-      origin: "right",
-      delay: 600,
-    });
-  }, []);
-
   return (
-    <header
-      id="home"
-      className="max-w-6xl mx-auto px-5 pt-28 flex flex-col md:flex-row items-center md:items-start justify-between gap-10 text-center md:text-left"
-    >
-      {/* ✅ Left Content */}
-      <div className="flex-1">
-        <h1 className="header-title text-3xl sm:text-4xl md:text-6xl font-bold mb-4 text-gray-300 leading-snug">
-          Shivam Tripathi <br /> Web Developer, <br />
-          Software Developer
+    <header id="home" className="hero-section section-container">
+      <div className="hero-copy reveal">
+        <div className="eyebrow">
+          <span className="status-dot"></span>
+          Available for full-stack work
+        </div>
+
+        <h1>
+          MERN Stack Developer
+          <span>crafting standout web experiences.</span>
         </h1>
-        <p className="header-text text-gray-300 mb-6 text-base sm:text-lg">
-          I’m a passionate MERN stack developer who blends creativity with clean
-          code, turning innovative ideas into seamless digital experiences. My
-          focus is on crafting user-friendly, high-performance web applications
-          that leave a lasting impact.
+
+        <p className="hero-lede">
+          I am Shivam Tripathi, a MERN stack developer focused on turning
+          practical ideas into polished digital experiences with strong UI,
+          secure APIs, and smooth user flows.
         </p>
-        <a
-          href="#contact"
-          className="header-btn btn-gradient px-6 py-3 rounded-full text-white font-semibold"
-        >
-          Hire Me Now
-        </a>
+
+        <div className="hero-actions">
+          <a href="#projects" className="magnetic-button">
+            <i className="ri-layout-masonry-line"></i>
+            View Projects
+          </a>
+          <a href="/Shivam_Tripathi_Resume.pdf" className="ghost-button" download>
+            <i className="ri-download-cloud-2-line"></i>
+            Download CV
+          </a>
+        </div>
+
+        <div className="hero-stats" aria-label="Portfolio highlights">
+          {quickStats.map((stat) => (
+            <div key={stat.label}>
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* ✅ Right Image */}
-      <div className="flex justify-center md:justify-end flex-1">
-        <img
-          src={headerImg}
-          alt="Shivam Tripathi"
-          className="header-img rounded-full w-48 sm:w-64 md:w-96 shadow-2xl border-4 border-[#181e41]/60"
-        />
+      <div className="hero-visual reveal">
+        <div className="portrait-frame">
+          <img src={headerImg} alt="Shivam Tripathi" />
+        </div>
+        <div className="floating-note note-top">
+          <i className="ri-code-s-slash-line"></i>
+          React interfaces
+        </div>
+        <div className="floating-note note-bottom">
+          <i className="ri-server-line"></i>
+          Node APIs
+        </div>
       </div>
     </header>
   );

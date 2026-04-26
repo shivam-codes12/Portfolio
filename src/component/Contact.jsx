@@ -1,34 +1,41 @@
-import React from "react";
 import "remixicon/fonts/remixicon.css";
+
+const socials = [
+  {
+    label: "GitHub",
+    icon: "ri-github-line",
+    href: "https://github.com/Shivam1tripathi",
+  },
+  {
+    label: "LinkedIn",
+    icon: "ri-linkedin-fill",
+    href: "https://www.linkedin.com/in/shivam-tripathi12",
+  },
+];
 
 export default function Contact() {
   return (
-    <section id="contact" className="max-w-6xl mx-auto px-5 py-20 text-center">
-      <div className="inline-block text-white px-4 py-2 bg-gradient-to-b from-[#e9615e] to-[#ec9956] rounded-full mb-4 text-xl font-bold">
-        S
+    <section id="connect" className="section-container connect-section reveal">
+      <div>
+        <span className="section-kicker">Connect</span>
+        <h2>Let us build something sharp.</h2>
+        <p>
+          Follow my work, explore code, or reach out for collaboration and
+          development opportunities.
+        </p>
       </div>
-      <h2 className="text-3xl font-bold mb-4">Let's Talk With Me!</h2>
-      <p className="text-gray-300 mb-6">
-        Open invitation to connect and explore collaborative opportunities.
-      </p>
-      <div className="flex justify-center gap-4 flex-wrap">
-        {[
-          {
-            connect: "ri-github-line",
-            Link: "https://github.com/Shivam1tripathi",
-          },
-          {
-            connect: "ri-linkedin-fill",
-            Link: "https://www.linkedin.com/in/shivam-tripathi12",
-          },
-        ].map((icon, i) => (
+
+      <div className="social-links">
+        {socials.map((item) => (
           <a
-            key={i}
-            href={icon.Link}
-            className="p-3 bg-white/20 rounded-full text-2xl hover:bg-gradient-to-b from-[#e9615e] to-[#ec9956] transition"
-            data-aos="zoom-in"
+            key={item.label}
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={item.label}
           >
-            <i className={icon.connect}></i>
+            <i className={item.icon}></i>
+            <span>{item.label}</span>
           </a>
         ))}
       </div>

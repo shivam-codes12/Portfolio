@@ -1,49 +1,61 @@
 import { useEffect, useState } from "react";
 import "remixicon/fonts/remixicon.css";
 
-// Stats Data
 const statsData = [
   { icon: "ri-macbook-line", value: 20, label: "Projects Delivered" },
-  {
-    icon: "ri-lightbulb-flash-line",
-    value: 2,
-    label: "Years of Problem Solving",
-  },
-  { icon: "ri-building-4-line", value: 2, label: "Internship" },
+  { icon: "ri-lightbulb-flash-line", value: 2, label: "Years of Problem Solving" },
+  { icon: "ri-building-4-line", value: 3, label: "Internship Experiences" },
 ];
 
-// ✅ CountUp Hook for Animated Numbers
-const useCountUp = (end, duration = 2000) => {
+const useCountUp = (end, duration = 1600) => {
   const [count, setCount] = useState(0);
+
   useEffect(() => {
-    let start = 0;
-    const stepTime = Math.abs(Math.floor(duration / end));
-    const timer = setInterval(() => {
-      start += 1;
-      setCount(start);
-      if (start >= end) clearInterval(timer);
-    }, stepTime);
+    let frameId;
+    let startTime;
+
+    const tick = (time) => {
+      if (!startTime) startTime = time;
+      const progress = Math.min((time - startTime) / duration, 1);
+      setCount(Math.round(progress * end));
+
+      if (progress < 1) {
+        frameId = requestAnimationFrame(tick);
+      }
+    };
+
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
   }, [end, duration]);
+
   return count;
+};
+
+const StatItem = ({ icon, value, label }) => {
+  const count = useCountUp(value);
+
+  return (
+    <div className="stat-card">
+      <i className={icon}></i>
+      <strong>{count}+</strong>
+      <span>{label}</span>
+    </div>
+  );
 };
 
 const StatsBanner = () => {
   return (
-    <div className="grid md:grid-cols-3 lg:grid-cols-3 gap-6 bg-gradient-to-r from-[#e9615e] to-[#ec9956] p-10 pb-28 rounded-xl text-center shadow-lg">
-      {statsData.map((s, i) => {
-        const count = useCountUp(s.value);
-        return (
-          <div
-            key={i}
-            className="portfolio-stats text-white p-4 rounded-lg bg-white/10 hover:scale-105 transition transform shadow-md"
-          >
-            <i className={`${s.icon} text-4xl mb-3 animate-pulse`}></i>
-            <h4 className="text-3xl font-extrabold">{count}+</h4>
-            <p className="opacity-90 text-lg">{s.label}</p>
-          </div>
-        );
-      })}
-    </div>
+    <section className="section-container stats-section reveal" aria-label="Portfolio numbers">
+      <div className="stats-copy">
+        <span className="section-kicker">Impact</span>
+        <h2>Small details, measurable improvements, real shipping experience.</h2>
+      </div>
+      <div className="stats-grid">
+        {statsData.map((stat) => (
+          <StatItem key={stat.label} {...stat} />
+        ))}
+      </div>
+    </section>
   );
 };
 

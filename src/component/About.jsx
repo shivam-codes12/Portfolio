@@ -1,39 +1,51 @@
 import aboutImg from "../assets/about/Hostiko-hosting-img.png";
 
+const strengths = [
+  {
+    icon: "ri-brush-2-line",
+    title: "UI that feels intentional",
+    text: "Interfaces are designed for clarity, rhythm, and a polished first impression.",
+  },
+  {
+    icon: "ri-shield-check-line",
+    title: "Secure app foundations",
+    text: "Authentication, API structure, validation, and deployment details get real attention.",
+  },
+  {
+    icon: "ri-speed-up-line",
+    title: "Performance minded",
+    text: "I focus on responsive layouts, fast loading, and smooth interactions across screens.",
+  },
+];
+
 export default function About() {
   return (
-    <section
-      id="about"
-      className="max-w-6xl mx-auto px-5 py-20  flex max-md:flex-col gap-10 items-center"
-    >
-      <img
-        src={aboutImg}
-        alt="about"
-        data-aos="fade-right"
-        className=" w-full max-md:hidden"
-      />
+    <section id="about" className="section-container about-section">
+      <div className="about-visual reveal">
+        <div className="visual-panel">
+          <img src={aboutImg} alt="Modern web application illustration" />
+        </div>
+      </div>
 
-      <div
-        className="text-center md:text-left text-gray-200"
-        data-aos="fade-left"
-      >
-        <h2 className="text-3xl font-bold mb-4">Bit About Me</h2>
-        <p className="text-gray-300 mb-6">
-          I am a passionate full-stack developer who thrives at the intersection
-          of creativity and technology. What started as curiosity for coding and
-          design has grown into a mission to craft digital experiences that are
-          both visually compelling and functionally powerful. With a strong
-          focus on user experience and a drive to stay ahead of evolving trends,
-          I strive to deliver solutions that not only meet but redefine
-          expectations
+      <div className="about-copy reveal">
+        <span className="section-kicker">About Me</span>
+        <h2 className="section-title">A developer who cares about both craft and outcomes.</h2>
+        <p className="section-copy">
+          I am a full-stack developer who enjoys the full journey of a product:
+          shaping the interface, wiring the backend, and making the experience
+          feel dependable. My work blends React, Node.js, MongoDB, clean
+          component structure, and practical problem solving.
         </p>
-        <a
-          href="/Shivam_Tripathi_Resume.pdf"
-          download="Shivam_Tripathi_Resume.pdf"
-          className="btn-gradient px-6 py-3 inline-block"
-        >
-          📄 Download CV
-        </a>
+
+        <div className="strength-grid">
+          {strengths.map((item) => (
+            <article className="mini-card" key={item.title}>
+              <i className={item.icon}></i>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
