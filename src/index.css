@@ -1421,3 +1421,18 @@ textarea {
     transform: none;
   }
 }
+
+.project-cover {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+  text-align: center;
+  background: radial-gradient(circle at 25% 20%, rgba(71, 211, 210, .24), transparent 65%), linear-gradient(135deg, #152c39, #211c35);
+  color: #eef7ff;
+}
+.project-cover i { font-size: 3.5rem; color: var(--cyan); }
+.project-cover strong { font-size: 1.5rem; }

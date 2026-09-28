@@ -3,7 +3,7 @@ const techCategories = [
     category: "Frontend",
     icon: "ri-window-line",
     summary: "Polished interfaces with reusable component systems.",
-    items: ["HTML", "CSS", "JavaScript", "React.js", "Bootstrap", "Tailwind CSS"],
+    items: ["HTML", "CSS", "JavaScript", "TypeScript", "React.js", "Bootstrap", "Tailwind CSS"],
   },
   {
     category: "Backend",
@@ -15,7 +15,7 @@ const techCategories = [
     category: "Database & Tools",
     icon: "ri-database-2-line",
     summary: "Data modeling, testing, documentation, and shipping workflows.",
-    items: ["MongoDB", "Postman", "DBMS", "Git", "GitHub", "Calendly"],
+    items: ["MongoDB", "MySQL", "SQL", "Data Modeling", "Data Validation", "Postman", "GitHub", "Hostinger"],
   },
   {
     category: "Computer Science",
@@ -27,7 +27,8 @@ const techCategories = [
       "OOP",
       "Problem Solving",
       "Clean Code",
-      "System Thinking",
+      "Agile",
+      "SDLC",
     ],
   },
 ];

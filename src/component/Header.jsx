@@ -16,14 +16,14 @@ export default function Header() {
         </div>
 
         <h1>
-          MERN Stack Developer
+          Software Developer
           <span>crafting standout web experiences.</span>
         </h1>
 
         <p className="hero-lede">
-          I am Shivam Tripathi, a MERN stack developer focused on turning
-          practical ideas into polished digital experiences with strong UI,
-          secure APIs, and smooth user flows.
+          I am Shivam Tripathi, a software developer and 2025 CSIT graduate
+          building reliable applications with React, TypeScript, Node.js, and
+          structured data workflows.
         </p>
 
         <div className="hero-actions">
@@ -31,7 +31,7 @@ export default function Header() {
             <i className="ri-layout-masonry-line"></i>
             View Projects
           </a>
-          <a href="/Shivam_Tripathi_Resume.pdf" className="ghost-button" download>
+          <a href={`${import.meta.env.BASE_URL}Shivam_Tripathi_Resume.pdf`} className="ghost-button" download="Shivam_Tripathi_Resume.pdf">
             <i className="ri-download-cloud-2-line"></i>
             Download CV
           </a>

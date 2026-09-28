@@ -33,8 +33,11 @@ export default function About() {
         <p className="section-copy">
           I am a full-stack developer who enjoys the full journey of a product:
           shaping the interface, wiring the backend, and making the experience
-          feel dependable. My work blends React, Node.js, MongoDB, clean
-          component structure, and practical problem solving.
+          feel dependable. My work blends React, TypeScript, Node.js, MongoDB,
+          SQL, and practical problem solving. I graduated in 2025 with a B.Tech
+          in Computer Science & Information Technology from IES IPS Academy,
+          Indore, and have worked with product teams at HealthifyMe, B.T.
+          Investments, and Yahweh Innovations.
         </p>
 
         <div className="strength-grid">
